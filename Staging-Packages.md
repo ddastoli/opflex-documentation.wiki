@@ -24,6 +24,6 @@ chown command:
 
 `cd ..`
 
-`chown <E2><80><93>R apache:apache opflex`
+`chown -R apache:apache opflex`
 
 The yum repo should now be prepared to be used by OpenStack servers
