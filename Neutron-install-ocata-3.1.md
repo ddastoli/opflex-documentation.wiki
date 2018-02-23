@@ -65,7 +65,7 @@ If using VXLAN Encapsulation, edit the /etc/neutron/plugins/ml2/ml2_conf.ini fil
 
 Example:
 
-`# network_vlan_ranges =<E2><80><A8>`
+`# network_vlan_ranges =`
 
 If using VLAN Encapsulation, edit the /etc/neutron/plugins/ml2/ml2_conf.ini file and add the range of the VLANS to the [ml2_type_vlan] section using the following line:
 
@@ -111,7 +111,7 @@ Create the /etc/neutron/conf.d/neutron-server/ml2_conf_cisco_apic.conf (Should I
 
 `auth_url=http://<CONTROLLER-IP or VIP>:35357/v3/`
 
-`username=admin?`
+`username=admin`
 
 `password=<ADMIN_PASSWORD>`
 
@@ -221,7 +221,7 @@ b) Edit the /etc/aim/aimctl.conf
 
 `[apic_vmdom:<APIC_SYSTEM_ID>]`
 
-#This section is optional and used in case static link provisioning is used
+#This section is only required for SRIOV where the server is not running LLDP. For non SRIOV use case, the ACI Access Policies must be provisioned manually and the user will only bind the VMM domain to the Attachable Entity Profile of the OpenStack nodes.
 
 `[apic_switch:101]`
 
@@ -235,7 +235,7 @@ b) Edit the /etc/aim/aimctl.conf
 
 `compute04 = 1/11`
 
-c) Initialize the <C3><92>aim<C3><93> database using below commands:
+c) Initialize the aim database using below commands:
 
 `aimctl db-migration upgrade head`
 
@@ -244,6 +244,12 @@ c) Initialize the <C3><92>aim<C3><93> database using below commands:
 `aimctl infra create`
 
 `aimctl manager load-domains --enforce`
+
+Note that:
+'aimctl db-migration upgrade head' upgrades DB to current neutron version. Running multiple times this command has no impact on installation, since this will migrate but not delete DB entries.
+'aimctl config update/replace' imports configuration from .ini files in the aim DB. If you update .ini this commands needs to be executed. Replace delete the current config. Update, make merge the configs. 
+'aimctl infra create' reads config file and create VMM domain in ACI. 
+'aimctl manager load-domains --enforce' will add the VMM domain to the EPG existing already. New ones will be automatically attached.
 
 d) Start and enable the aim services
 
