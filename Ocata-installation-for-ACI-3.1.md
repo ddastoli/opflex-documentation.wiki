@@ -1,4 +1,7 @@
-Please follow these steps to install and configure opflex plugin on an existing openstack installation
+### Note that this the supported OpenStack ACI plugin installation is documented on CCO: https://www.cisco.com/c/en/us/support/cloud-systems-management/application-policy-infrastructure-controller-apic/tsd-products-support-series-home.html#OpenStack_Installation_Guides
+The following manual installation guide is only for labs and experimental with best effort support from Cisco.
+
+Please follow these steps to install and configure opflex plugin on an existing openstack installation.
 
 ### Installation Steps
 1. [Staging packages](https://github.com/ddastoli/opflex-documentation/wiki/Staging-Packages)
